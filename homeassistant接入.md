@@ -26,14 +26,11 @@ switch:
     name: "zA1_switch_MAC"
     state_topic: "device/za1/MAC/state"
     command_topic: "device/za1/MAC/set"
-    availability_topic: "device/za1/MAC/availability"
     payload_on: '{"mac":"MAC","on":1}'
     payload_off: '{"mac":"MAC","on":0}'
     state_on: 1
     state_off: 0
     value_template: '{{ value_json.on }}'
-    payload_available: 1
-    payload_not_available: 0
     optimistic: false
     qos: 1
     icon: mdi:fan
