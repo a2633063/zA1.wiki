@@ -9,7 +9,7 @@ zA1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zA
 ## home assistant设置
 
 1. 请将以下配置文件储存为yaml文件;
-2. 使用替换功能将`MAC`替换为mac地址小写,如:`123456789abc`
+2. 使用替换功能将`MACMAC`替换为mac地址小写,如:`123456789abc`
 3. 将yaml文件放入homeassistant的packages文件夹中(请注意配置文件中的packages的相关配置)
 
 >  注意: 
