@@ -19,73 +19,52 @@ zA1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zA
 >  如果你对homeassistant不熟悉,请严格按照步骤执行
 
 ```
-switch:
+fan:
   - platform: mqtt
-    name: "zA1_switch_MACMAC"
+    name: 'za1_MACMAC'
     state_topic: "device/za1/MACMAC/state"
     command_topic: "device/za1/MACMAC/set"
+    state_value_template: >
+      {%- if value_json.on == 0 -%}
+        {"mac":"MACMAC","on":0}
+      {%- else -%}
+        {"mac":"MACMAC","on":1}
+      {%- endif -%}
+    speed_state_topic: "device/za1/MACMAC/state"
+    speed_command_topic: "device/za1/MACMAC/set"
+    speed_value_template: >
+      {%- if value_json.speed < 25 -%}
+        {"mac":"MACMAC","speed":10}
+      {%- elif value_json.speed < 75  -%}
+        {"mac":"MACMAC","speed":50}
+      {%- else  -%}
+        {"mac":"MACMAC","speed":100}
+      {%- endif -%}
+    qos: 0
     payload_on: '{"mac":"MACMAC","on":1}'
     payload_off: '{"mac":"MACMAC","on":0}'
-    state_on: 1
-    state_off: 0
-    value_template: '{{ value_json.on }}'
-    optimistic: false
-    qos: 1
-    icon: mdi:fan
-
-input_number:
-  za1_speed_MACMAC:
-    initial: 60
-    min: 1
-    max: 100
-    step: 1
-    icon: mdi:weather-windy
-
-automation:
-#获取zA1风速
-  - alias: get_zA1_speed_MACMAC
-    trigger:
-      platform: mqtt
-      topic: 'device/za1/MACMAC/state'
-    action:
-      - service: homeassistant.turn_off
-        data:
-          entity_id: automation.set_zA1_speed_MACMAC
-      - service: input_number.set_value
-        data_template:
-          entity_id: input_number.za1_speed_MACMAC
-          value: "{{ trigger.payload_json.speed }}"
-#设置zA1风速
-  - alias: set_zA1_speed_MACMAC
-    trigger:
-      platform: state
-      entity_id: input_number.za1_speed_MACMAC
-    action:
-      - service: homeassistant.turn_on
-        data:
-          entity_id: automation.set_zA1_speed_MACMAC
-      - service: mqtt.publish
-        data_template:
-          topic: 'device/za1/MACMAC/set'
-          retain: false
-          payload: "{\"mac\":\"MACMAC\",\"on\":1,\"speed\":{{ states('input_number.za1_speed_MACMAC') | int }}}"
-#设置zA1发送风速自动化延时打开
-  - alias: open_set_zA1_speed_MACMAC_delay
-    trigger:
-      platform: mqtt
-      topic: 'device/za1/MACMAC/state'
-    action:
-      - delay: 00:00:00.20
-      - service: homeassistant.turn_on
-        data:
-          entity_id: automation.set_zA1_speed_MACMAC
-
-
+    payload_low_speed: '{"mac":"MACMAC","speed":10}'
+    payload_medium_speed: '{"mac":"MACMAC","speed":50}'
+    payload_high_speed: '{"mac":"MACMAC","speed":100}'
+    speeds:
+      - low
+      - medium
+      - high
+      - '{"mac":"MACMAC","speed":10}'
+      - '{"mac":"MACMAC","speed":20}'
+      - '{"mac":"MACMAC","speed":30}'
+      - '{"mac":"MACMAC","speed":40}'
+      - '{"mac":"MACMAC","speed":50}'
+      - '{"mac":"MACMAC","speed":60}'
+      - '{"mac":"MACMAC","speed":70}'
+      - '{"mac":"MACMAC","speed":80}'
+      - '{"mac":"MACMAC","speed":90}'
+      - '{"mac":"MACMAC","speed":1000}'
+          
 homeassistant:
   customize:
-    switch.za1_switch_MACMAC:
-      friendly_name: zA1空气净化器_MACMAC
-    input_number.za1_speed_MACMAC:
-      friendly_name: zA1风速_MACMAC
+    fan.za1_MACMAC:
+      friendly_name: zA1空气净化器
+
 ```
 
