@@ -59,7 +59,7 @@ fan:
       - '{"mac":"MACMAC","speed":70}'
       - '{"mac":"MACMAC","speed":80}'
       - '{"mac":"MACMAC","speed":90}'
-      - '{"mac":"MACMAC","speed":1000}'
+      - '{"mac":"MACMAC","speed":100}'
           
 homeassistant:
   customize:
