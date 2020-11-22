@@ -22,6 +22,7 @@ zA1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zA
 fan:
   - platform: mqtt
     name: 'za1_MACMAC'
+    unique_id: za1_MACMAC
     state_topic: "device/za1/MACMAC/state"
     command_topic: "device/za1/MACMAC/set"
     state_value_template: >
