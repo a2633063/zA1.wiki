@@ -18,6 +18,12 @@ zA1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zA
 >
 >  如果你对homeassistant不熟悉,请严格按照步骤执行
 
+
+
+**注意: 以下配置文件仅支持hass 2021.4.2及以上版本,此版本开始,ha支持za1空气净化器的100级风速跳转**
+
+
+
 ```
 fan:
   - platform: mqtt
@@ -25,43 +31,21 @@ fan:
     unique_id: za1_MACMAC
     state_topic: "device/za1/MACMAC/state"
     command_topic: "device/za1/MACMAC/set"
+    payload_on: '{"mac":"MACMAC","on":1}'
+    payload_off: '{"mac":"MACMAC","on":0}'
     state_value_template: >
       {%- if value_json.on == 0 -%}
         {"mac":"MACMAC","on":0}
       {%- else -%}
         {"mac":"MACMAC","on":1}
       {%- endif -%}
-    speed_state_topic: "device/za1/MACMAC/state"
-    speed_command_topic: "device/za1/MACMAC/set"
-    speed_value_template: >
-      {%- if value_json.speed < 25 -%}
-        {"mac":"MACMAC","speed":10}
-      {%- elif value_json.speed < 75  -%}
-        {"mac":"MACMAC","speed":50}
-      {%- else  -%}
-        {"mac":"MACMAC","speed":100}
-      {%- endif -%}
     qos: 0
-    payload_on: '{"mac":"MACMAC","on":1}'
-    payload_off: '{"mac":"MACMAC","on":0}'
-    payload_low_speed: '{"mac":"MACMAC","speed":10}'
-    payload_medium_speed: '{"mac":"MACMAC","speed":50}'
-    payload_high_speed: '{"mac":"MACMAC","speed":100}'
-    speeds:
-      - low
-      - medium
-      - high
-      - '{"mac":"MACMAC","speed":10}'
-      - '{"mac":"MACMAC","speed":20}'
-      - '{"mac":"MACMAC","speed":30}'
-      - '{"mac":"MACMAC","speed":40}'
-      - '{"mac":"MACMAC","speed":50}'
-      - '{"mac":"MACMAC","speed":60}'
-      - '{"mac":"MACMAC","speed":70}'
-      - '{"mac":"MACMAC","speed":80}'
-      - '{"mac":"MACMAC","speed":90}'
-      - '{"mac":"MACMAC","speed":100}'
-          
+    percentage_state_topic: "device/za1/MACMAC/state"
+    percentage_command_topic: "device/za1/MACMAC/set"
+    percentage_command_template: '{"mac":"MACMAC","speed":{{ value }}}'
+    percentage_value_template: '{{ value_json.speed }}'
+
+
 homeassistant:
   customize:
     fan.za1_MACMAC:
