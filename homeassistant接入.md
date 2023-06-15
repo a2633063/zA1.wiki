@@ -22,11 +22,11 @@ zA1通过MQTT服务器接入ha.通过[MQTT配置](https://github.com/a2633063/zA
 
 **注意: 以下配置文件仅支持hass 2021.4.2及以上版本,此版本开始,ha支持za1空气净化器的100级风速跳转**
 
-
+20230615:更改了配置内容，设配ha 2022.12.0版本
 
 ```
-fan:
-  - platform: mqtt
+mqtt:
+  fan:
     name: 'za1_MACMAC'
     unique_id: za1_MACMAC
     state_topic: "device/za1/MACMAC/state"
